@@ -9,13 +9,15 @@ I'm fortunate to own two(!) Atari STBook computers, that I have been able to rep
 
 To make it more functional, I thought a WiFi modem was a good idea. The STBook was designed with space to install an internal modem (under the Vector pad), but none was designed or sold. So, I went and designed an internal WiFi modem for the Atari STBook.
 
-![Space for the internal modem, under the Vector pad](/images/modem_space_small.jpg)
+![Internal WiFi modem](/images/modem2.jpg)
 
 I will describe the three components of the modem, but this is not a chronological description on how the decisions where made; all three were influenced by each other.
 
 ## Hardware
 
 The usable space to hold the modem is 50 mm (width) by 65 mm (length) by 9.4 mm (height). Because of this, I choose an ESP32 C3 Supermini development board [Amazon link to the one I bought](https://www.amazon.com/dp/B0F12GFHXM?th=1) that would provide the modem functionality; it has only 4 mm height.
+
+![Space for the internal modem, under the Vector pad](/images/modem_space_small.jpg)
 
 The internal modem connector of the STBook provides 11 lines (see page 3 of the [schematics](/docs/STBook_Schematic_3-18-1992.pdf)):
 

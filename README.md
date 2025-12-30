@@ -127,17 +127,21 @@ To install the modem:
 1. Disconnect all power (power supply and battery) from the STBook.
 
 2. On the back left side of the STBook, carefully (but with some force) slide the securing piece for the Vector pad.
+
 ![Removal of the Vector pad securing piece](/images/modem_port_removal.jpg)
 
 3. Remove the Vector pad lifting the right side, moving the pad a few millimeters to the left (to desengage the tabs on the right) and resting the pad, upside down, on the
 keyboard (be very careful with the flexible cable).
+
 ![Removal of the Vector pad](/images/vector_pad_removal.jpg)
 
 4. In the STBook motherboard, identify the internal modem connector (brown, next to the Vector pad connector) and open it by moving it back and the lift it.
+
 ![Opening of the modem connector](/images/ffc_connector_opening.jpg)
 
 5. On the internal modem, pull the front part of the connector (brown), insert the flat cable (check that goes as much as possible) and push the front part of the
 connector, to secure the cable.
+
 ![FFC installation on modem](/images/ffc_installation_1.jpg)
 
 6. Insert (as much as possible) the other end of the flat cable into the modem connector of the STBook, and push down and back to close it.
@@ -145,9 +149,11 @@ connector, to secure the cable.
 ![FFC installation on STBook](/images/ffc_installation_2.jpg)
 
 7. The modem should be resting in its space. Use the two screw to secure the modem.
+
 ![Screw modem](/images/modem_secured.jpg)
 
 8. Carefully install back the Vector pad and slide back the securing piece.
+
 ![Securing piece back](/images/modem_port.jpg)
 
 ## Using it

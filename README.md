@@ -36,7 +36,7 @@ The internal modem connector of the STBook (brown connector of the picture above
 10. Modem Wake
 11. Ground
 
-The _Modem On_ signal is connected to the internal [MAX241 chipset](/docs/MAX241E.pdf) (this chip provides the signal translation for the RS232 port in the back): when
+The _Modem On_ signal is connected to the internal [MAX241 chip](/docs/MAX241E.pdf) (this chip provides the signal translation for the RS232 port in the back): when
 the line is low, the MAX241 is enabled. Pin 9 is the inverted signal, so it is high when the MAX241 is enabled. This is perfect, because I wanted to be able to turn on
 and off the internal modem, so it does not use battery when it is not in use.
 
@@ -92,11 +92,55 @@ Because the PCB does not have a support on the bottom left corner, I glued a lit
 
 ## Firmware
 
-https://github.com/bozimmerman/Zimodem
+For the firmware in the ESP32 I used [Bo Zimmerman's Zimodem](https://github.com/bozimmerman/Zimodem), because it already has support for the ESP32-C3, implements a
+SSH client as a `ATDS` command and it seems that, eventually, will support SLIP (although I'm not sure that it will be useful for the STBook, because with 1 Mb of RAM
+it is difficult to have a good TCP/IP stack).
+
+As of December 2025, Zimodem is on version 4.0.2; that's the one I used with a few modification:
+
+1. `zimodem.ino`:
+   a. Modified the default baud rate to 19200 (maximum allowed in the STBook)
+   b. Declared explicitly the TX and RX pins for the ESP32-C3
+   c. Disabled CBM modem code
+2. `zcommand.ino` and `zprint.ino` (Optional):
+   a. Declared string as `(char*)` to avoid warning message at compile time
+
+You can find these 3 files in the [firmware](/firmware) directory or, if you prefer, you can upload my [compiled binary](/firmware/zimodem_4.0.2_Atari_STBook.bin).
 
 ## Software
 
+The last piece of this puzzle is the program the allows to enable/disable the internal modem (and do the oposite to the MAX241 chip).
+
+The _Modem On_ line is controlled by the Combo chip, pin `JOYWE` (see page 4 of the [STBook schematics](/docs/STBook_Schematic_3-18-1992.pdf)). I could not find clear
+documentation on how to control that line, so after some digging I found the [schematics of the Combo chip](/docs/STBook_Combo_Chip_ST4081S.pdf): on page 10 you can
+see `JOYWE` is controlled by the `JOYSEL` signal, and that one (page 3) is linked to memory address `0xFF9202`. At that moment I realized that the STe also use a
+Combo chip and there is some documentation about handling the joystick, so I was able to find that writing the value `0xFFF7` to that address would bring _Modem On_
+to the high state; reading the values from that address would bring that line to low (remember, the line to the internal modem is _/Modem On_).
+
+I wrote this little program in Pure C. You can find the code in the [source](/software/source) directory, the binary and resource files in the [binary](/software/binary),
+and there is also available a [ST disk image](/software/internal_modem.st) with the binary and the code.
+
 ## Installation
+
+To install the modem:
+
+1. Disconnect all power (power supply and battery) from the STBook.
+2. On the back left side of the STBook, carefully (but with some force) slide the securing piece for the Vector pad.
+![Removal of the Vector pad securing piece](/images/modem_port_removal.jpg)
+3. Remove the Vector pad lifting the right side, moving the pad a few millimeters to the left (to desengage the tabs on the right) and resting the pad, upside down, on the
+keyboard (be very careful with the flexible cable).
+![Removal of the Vector pad](/images/vector_pad_removal.jpg)
+4. In the STBook motherboard, identify the internal modem connector (brown, next to the Vector pad connector) and open it by moving it back and the lift it.
+![Opening of the modem connector](/images/ffc_connector_opening.jpg)
+5. On the internal modem, pull the front part of the connector (brown), insert the flat cable (check that goes as much as possible) and push the front part of the
+connector, to secure the cable.
+![FFC installation on modem](/images/ffc_installation_1.jpg)
+6. Insert (as much as possible) the other end of the flat cable into the modem connector of the STBook and push down and back to close it.
+![FFC installation on STBook](/images/ffc_installation_2.jpg)
+7. The modem should be resting in its space. Use the two screw to secure the modem.
+![Screw modem](/images/modem_secured.jpg)
+8. Carefully install back the Vector pad and slide back the securing piece.
+![Securing piece back](/images/modem_port.jpg)
 
 ## Using it
 

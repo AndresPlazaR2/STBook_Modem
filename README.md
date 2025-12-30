@@ -99,11 +99,11 @@ it is difficult to have a good TCP/IP stack).
 As of December 2025, Zimodem is on version 4.0.2; that's the one I used with a few modification:
 
 1. `zimodem.ino`:
-   a. Modified the default baud rate to 19200 (maximum allowed in the STBook)
-   b. Declared explicitly the TX and RX pins for the ESP32-C3
-   c. Disabled CBM modem code
+   - Modified the default baud rate to 19200 (maximum allowed in the STBook)
+   - Declared explicitly the TX and RX pins for the ESP32-C3
+   - Disabled CBM modem code
 2. `zcommand.ino` and `zprint.ino` (Optional):
-   a. Declared string as `(char*)` to avoid warning message at compile time
+   - Declared string as `(char*)` to avoid warning message at compile time
 
 You can find these 3 files in the [firmware](/firmware) directory or, if you prefer, you can upload my [compiled binary](/firmware/zimodem_4.0.2_Atari_STBook.bin).
 
@@ -141,6 +141,7 @@ connector, to secure the cable.
 ![FFC installation on modem](/images/ffc_installation_1.jpg)
 
 6. Insert (as much as possible) the other end of the flat cable into the modem connector of the STBook, and push down and back to close it.
+
 ![FFC installation on STBook](/images/ffc_installation_2.jpg)
 
 7. The modem should be resting in its space. Use the two screw to secure the modem.

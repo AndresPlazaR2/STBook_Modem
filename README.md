@@ -158,4 +158,17 @@ connector, to secure the cable.
 
 ## Using it
 
-## Thanks
+1. Turn on modem (turn off serial port)
+
+2. Start a terminal software (like Taz)
+
+3. AT commands
+
+## Acknowledgements
+
+My wife and my daughter have had infinte patience with me about my Atari computer fascination, in general, and in particular with my obsession with the STBook.
+So a big thanks to them!
+
+Robert Tercsi for all his help and knowledge about the STBook.
+
+Tracy Hall (the designer of the STBook) for answering some questions and help me figure out some intricacies of this beautiful machine.

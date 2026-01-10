@@ -55,7 +55,7 @@ control the power state of the ESP32 programatically (see the [Software section]
 
 With that done, the next step was design the PCB board that will have everything mounted. That was relatively easy, because there wasn't that many components,
 but the hard part was to measure the position of the screw holes and the flat flex cable connector, for everything to align. Version 1 (the one you see
-in these pictures) has a small error in the position of the top left hole; the KiCad commited here (version 1.1 or above) should have the corrected position.
+in these pictures) has a small error in the position of the top left hole; the KiCad commited here (version 1.0b or above) should have the corrected position.
 
 The KiCad project can be found under the [kicad](/kicad/STBook_Modem) directory, or you can directly download the Zip file with all the [gerber files](/kicad/STBook_Modem/gerber/STBook_Modem.zip).
 

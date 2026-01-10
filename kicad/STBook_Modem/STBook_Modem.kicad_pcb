@@ -9,8 +9,9 @@
 	(paper "USLetter")
 	(title_block
 		(title "Atari STBook Internal Modem")
-		(date "2025-11-28")
-		(rev "1")
+		(date "2026-01-10")
+		(rev "1.0b")
+		(comment 1 "Version 1.0b has the screw holes in the right place.")
 	)
 	(layers
 		(0 "F.Cu" signal)
@@ -1933,8 +1934,8 @@
 		)
 	)
 	(gr_circle
-		(center 123.9 70.5)
-		(end 125.4 70.5)
+		(center 123.4 70.5)
+		(end 124.9 70.5)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -1999,8 +2000,8 @@
 		(uuid "96463729-8625-43f2-a95f-dc2e8d1c73fd")
 	)
 	(gr_circle
-		(center 123.9 70.5)
-		(end 124.8 70.5)
+		(center 123.4 70.5)
+		(end 124.3 70.5)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -2009,7 +2010,19 @@
 		(layer "Edge.Cuts")
 		(uuid "f08a8c39-bde3-45b3-9037-92c8380507e2")
 	)
-	(gr_text "Internal WiFi Modem for Atari STBook\nDesigned by Andres Plaza\nVersion 1.0"
+	(gr_text "For instructions:\nhttps://tinyurl.com/463ctudw"
+		(at 139 98 0)
+		(layer "F.SilkS")
+		(uuid "969c593d-2ac8-47b0-b27f-d8388803e124")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.125)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "Internal WiFi Modem for Atari STBook\nDesigned by Andres Plaza\nVersion 1.0b"
 		(at 129 122.5 90)
 		(layer "F.SilkS")
 		(uuid "b177eda7-9b53-42c0-8519-3b740714e3fd")

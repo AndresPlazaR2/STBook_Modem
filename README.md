@@ -173,7 +173,7 @@ of the computer (in reality, it only disables the receive capabilities of it).
    - `AT+CONFIG` to setup your WiFi configuration and other things. If you want to add entries to the addressbook, do it from here because the `ATP` command does not work well (at least for me).
    - `ATI` to see information about the modem, including if it is connected to the wireless network.
    - `ATD"[HOSTNAME]:[PORT]"` to telnet to a hostname. The port parameter is not optional.
-   - `ATDS"[NAME]:[PASS]@[HOSTNAME]:[PORT]" to SSH to a hostname. Name, password and port are not optional.
+   - `ATDS"[NAME]:[PASS]@[HOSTNAME]:[PORT]"` to SSH to a hostname. Name, password and port are not optional.
    - `ATDnnnn` to dial an entry from the phonebook.
 
 4. If the STBook goes in full sleep mode (not just the screen off), you will need to turn on the modem again.

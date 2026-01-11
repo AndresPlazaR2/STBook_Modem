@@ -158,11 +158,27 @@ connector, to secure the cable.
 
 ## Using it
 
-1. Turn on modem (turn off serial port)
+1. Start the `intmodem.prg` program and, in the main screen, select `Enable`. This will turn on the modem, and disable the RS232 port in the back
+of the computer (in reality, it only disables the receive capabilities of it).
 
-2. Start a terminal software (like Taz)
+![Main menu](/images/software_main.jpg)
 
-3. AT commands
+2. You should see the `Modem Enabled` message. Press `Return`.
+
+![Modem enabled](/images/software_enabled.jpg)
+
+2. Start a terminal software of your choice (I like Taz). The modem starts an 19200 bauds, 8N1.
+
+3. The WiFi modem uses AT commands. These are some to start, but you can find the full list [in Zimodem repo](https://github.com/bozimmerman/Zimodem):
+   - `AT+CONFIG` to setup your WiFi configuration and other things. If you want to add entries to the addressbook, do it from here because the `ATP` command does not work well (at least for me).
+   - `ATI` to see information about the modem, including if it is connected to the wireless network.
+   - `ATD"[HOSTNAME]:[PORT]"` to telnet to a hostname. The port parameter is not optional.
+   - `ATDS"[NAME]:[PASS]@[HOSTNAME]:[PORT]" to SSH to a hostname. Name, password and port are not optional.
+   - `ATDnnnn` to dial an entry from the phonebook.
+
+4. If the STBook goes in full sleep mode (not just the screen off), you will need to turn on the modem again.
+
+5. To turn off the modem, you can start the `intmodem.prg` program again and select `Disable`, or just turn off the STBook.
 
 ## Acknowledgements
 

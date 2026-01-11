@@ -1,0 +1,5 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "522711179")(type "KiCad")(uri "/home/apl/workspace/STBook_Modem/kicad/extra_parts/522711179.kicad_sym")(options "")(descr ""))
+  (lib (name "ESP32-C3_SUPERMINI_SMD")(type "KiCad")(uri "/home/apl/workspace/STBook_Modem/kicad/extra_parts/ESP32-C3_SUPERMINI_SMD.kicad_sym")(options "")(descr ""))
+)

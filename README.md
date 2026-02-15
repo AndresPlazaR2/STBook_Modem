@@ -105,7 +105,13 @@ As of December 2025, Zimodem is on version 4.0.2; that's the one I used with a f
 2. `zcommand.ino` and `zprint.ino` (Optional):
    - Declared string as `(char*)` to avoid warning message at compile time
 
-You can find these 3 files in the [firmware](/firmware) directory or, if you prefer, you can upload my [compiled binary](/firmware/zimodem_4.0.2_Atari_STBook.bin).
+You can find these 3 files in the [firmware](/firmware) directory.
+
+If you prefer just flash the binaries directly, download the 4 `*.bin` files from [/firmware], download the `esptool` tool, connect the ESP32-C3 to your computer and run:
+```
+esptool --chip esp32c3 --port /dev/ttyACM0 --baud 921600 write-flash 0x0 zimodem.ino.bootloader.bin 0x8000 zimodem.ino.partitions.bin 0xe000 boot_app0.bin 0x10000 zimodem_4.0.2_Atari_STBook.bin
+```
+(of course, change the `--port` value to the one in your setup)
 
 ## Software
 

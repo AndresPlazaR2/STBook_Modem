@@ -11,7 +11,7 @@ and are fully functional. Obviously, the next step was to make some hardware for
 To make it more functional, I thought a WiFi modem was a good idea. The STBook was designed with space to install an internal modem (under the Vector pad),
 but none was designed or sold. So, I went and designed an internal WiFi modem for the Atari STBook.
 
-![Internal WiFi modem](/images/modem2.jpg)
+![Internal WiFi modem](/images/modem2_white_bg.jpg)
 
 I will describe the three components of the modem, but this is not a chronological description on how the decisions where made; all three were influenced by each other.
 
@@ -85,7 +85,9 @@ This is the list of components, and links to where to buy them, that you need to
 8. (Optional) USB C 90 degress adapter:
    - [Amazon](https://www.amazon.com/dp/B0FWC7RHS8)
 
-I used a hot plate for soldering (thanks to my wife! :smiling_face_with_three_hearts:) the MOSFET, the resistor, the diode and the FFC connector; I used the soldering
+![Hot plate soldering](/images/hot_plate_soldering.jpg)
+
+I used a hot plate for [soldering](https://youtube.com/shorts/IjAesudF9e8) (thanks to my wife! :smiling_face_with_three_hearts:) the MOSFET, the resistor, the diode and the FFC connector; I used the soldering
 iron for the ESP32 and to reinforce the sides of the FFC connector (because these will have to mechanically hold the connector).
 
 Because the PCB does not have a support on the bottom left corner, I glued a little square (1 cm x 1 cm) of 2 mm thick EVA foam under the PCB, in that corner.
